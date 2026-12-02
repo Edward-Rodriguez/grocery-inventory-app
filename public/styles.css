@@ -125,8 +125,7 @@ input::placeholder {
 
 /* ---- 4.4 Pill ---- */
 .item-category,
-.brand p,
-.category p,
+.product-count,
 .quantity-label {
   display: inline-block;
   height: min-content;
@@ -156,6 +155,7 @@ nav {
   text-decoration: none;
 }
 
+#logo-header,
 #logo-header:visited {
   color: var(--primary-bg-color);
 }
@@ -882,8 +882,7 @@ label[for='discounted_price'] {
   grid-area: entry;
 }
 
-.brand p,
-.category p {
+.product-count {
   grid-area: productCount;
   width: max-content;
   background-color: #eceff1;
@@ -928,8 +927,8 @@ label[for='discounted_price'] {
 /* ==========================================================================
    9. Dialog
    ========================================================================== */
-#delete-dialog,
-#save-dialog {
+
+dialog {
   &::backdrop {
     background: hsl(0 0 0 / 0.5);
     backdrop-filter: blur(5px);
@@ -971,6 +970,7 @@ input[type='password'] {
 
 .dialog-note {
   font-size: 12px;
+  color: inherit;
 }
 
 .dialog-cancel-btn {
@@ -1006,4 +1006,10 @@ input[type='password'] {
    ========================================================================== */
 .errors {
   color: var(--error-color);
+}
+
+@media (min-width: 800px) {
+  nav {
+    padding: 8px 24px;
+  }
 }

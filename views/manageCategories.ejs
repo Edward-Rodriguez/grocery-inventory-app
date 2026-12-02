@@ -20,7 +20,7 @@
             <% categories.forEach(category => { %>
               <div class="category">
                 <h2><%= category.name %></h2>
-                <p><%= category.productCount %> products</p>
+                <p class="product-count" ><%= category.productCount %> products</p>
                 <form
                   action="<%= category.id %>/delete"
                   method="POST"

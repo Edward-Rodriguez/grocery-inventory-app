@@ -14,5 +14,6 @@ if (deleteDialog.dataset.autoOpen === 'true') {
 }
 
 cancelButton.addEventListener('click', () => {
+  saveAdminPassword.disabled = true;
   saveButton.setAttribute('type', 'submit');
 });

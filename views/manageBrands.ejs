@@ -5,11 +5,18 @@
     <%- include('partials/nav.ejs') %>
     <div id="mng-brands-container">
       <h1>Manage Brands</h1>
-       <span class="quantity-label"><%= brands.length %> brands</span>
-      <div id="page-description">Add, view, and manage your inventory brands.</div>
-      <form id="add-new-btn-form" action="new" method="POST">
+      <span class="quantity-label"><%= brands.length %> brands</span>
+      <div id="page-description">
+        Add, view, and manage your inventory brands.
+      </div>
+      <form id="add-new-btn-form" action="/brands/new" method="POST">
         <label for="brand">Add new brand</label>
-        <input type="text" name="brand" id="brand" placeholder="Enter brand name..." required/>
+        <input
+          type="text"
+          name="brand"
+          id="brand"
+          placeholder="Enter brand name..."
+          required />
         <button type="submit">
           <img class="mng-icon" src="/add-new.svg" alt="add new" />
           Add
@@ -20,19 +27,62 @@
           <% brands.forEach(brand => { %>
             <div class="brand">
               <h2><%= brand.name %></h2>
-              <p><%= brand.productCount %> products</p>
+              <p class="product-count" ><%= brand.productCount %> products</p>
               <form
-                action="<%= brand.id %>/delete"
-                method="POST"
-                onsubmit="return confirm('Are you sure you want to delete this brand?\n*Note: Items under this brand will not be removed, only the brand itself.');">
-                <button class="delete-entity-btn" type="submit">
-                  <!-- <img class="delete-icon" src="/delete.svg" alt="delete"/> -->
+                id="delete-form-<%= brand.id %>"
+                action="/brands/<%= brand.id %>/delete"
+                method="POST">
+                <button
+                  class="delete-entity-btn delete-item-btn"
+                  command="show-modal"
+                  commandfor="delete-dialog-<%= brand.id %>"
+                  type="button">
                 </button>
+                <dialog
+                  id="delete-dialog-<%= brand.id %>"
+                  data-auto-open="<%= typeof openDeleteDialog !== 'undefined' && openDeleteDialog %>"
+                  data-active="<%= brand.id === locals.deleteErrorBrandId %>"
+                  >
+                  <h3>Confirm deletion.</h3>
+                  <label for="adminPassword">
+                    Enter admin password to confirm deletion.
+                  </label>
+                  <input
+                    type="password"
+                    name="adminPassword"
+                    id="adminPassword"
+                    placeholder="Password" />
+                  <% if (typeof passwordError !== 'undefined' && passwordError) { %>
+                    <p class="errors">Incorrect password. Please try again.</p>
+                  <% } else { %>
+                    <p class="dialog-note">
+                      *Note: Items under this brand will not be removed, only the brand itself.
+                    </p>
+                  <% } %>
+                  <div class="delete-btn-container">
+                    <button
+                      class="dialog-cancel-btn"
+                      commandfor="delete-dialog-<%= brand.id %>"
+                      command="close"
+                      type="button">
+                      Cancel
+                    </button>
+                    <button
+                      id="dialog-delete-btn"
+                      commandfor="delete-dialog"
+                      command="close"
+                      form="delete-form-<%= brand.id %>"
+                      type="submit">
+                      Confirm Deletion
+                    </button>
+                  </div>
+                </dialog>
               </form>
             </div>
           <% }) %>
         </div>
       <% } %>
     </div>
+    <script src="/showModalBrandCategory.js"></script>
   </body>
 </html>

@@ -1,6 +1,15 @@
 import * as db from '../db/queries.js';
 
 async function getBrands(req, res) {
+  const brands = await getBrandsData();
+
+  res.render('manageBrands', {
+    title: 'Manage Brands',
+    brands: brands,
+  });
+}
+
+async function getBrandsData() {
   const brands = await db.getAllBrands();
 
   for (const brand of brands) {
@@ -8,10 +17,7 @@ async function getBrands(req, res) {
     brand.productCount = Number(count);
   }
 
-  res.render('manageBrands', {
-    title: 'Manage Brands',
-    brands: brands,
-  });
+  return brands;
 }
 
 async function addNewBrand(req, res) {
@@ -22,8 +28,21 @@ async function addNewBrand(req, res) {
 
 async function deleteBrand(req, res) {
   const { brandId } = req.params;
-  await db.deleteBrandById(brandId);
-  res.redirect('/brands/manage');
+  const { adminPassword } = req.body;
+
+  if (!adminPassword || adminPassword.trim() !== process.env.ADMINPASSWORD) {
+    const brands = await getBrandsData();
+    return res.render('manageBrands', {
+      title: 'Manage Brands',
+      openDeleteDialog: true,
+      passwordError: true,
+      deleteErrorBrandId: Number(brandId),
+      brands: brands,
+    });
+  } else {
+    await db.deleteBrandById(brandId);
+    return res.redirect('/brands/manage');
+  }
 }
 
 export { getBrands, deleteBrand, addNewBrand };

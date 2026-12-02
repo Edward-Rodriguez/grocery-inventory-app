@@ -62,10 +62,11 @@ async function getItems(req, res) {
 }
 
 async function itemsSearchGet(req, res) {
-  const { search: searchString } = req.query;
+  const { search } = req.query;
+  const searchString = search.toLowerCase().trim();
   const items = await db.getAllItems();
   const itemsFiltered = items.filter((item) =>
-    item.item_name.toLowerCase().includes(searchString.trim()),
+    item.item_name.toLowerCase().includes(searchString),
   );
 
   for (const item of itemsFiltered) {
