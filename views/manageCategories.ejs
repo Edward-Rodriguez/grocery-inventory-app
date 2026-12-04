@@ -7,7 +7,7 @@
       <h1>Manage Categories</h1>
        <span class="quantity-label"><%= categories.length %> categories</span>
       <div id="page-description">Add, view, and manage your inventory categories.</div>
-      <form id="add-new-btn-form" action="new" method="POST">
+      <form id="add-new-btn-form" action="/categories/new" method="POST">
         <label for="category">Add new category</label>
         <input type="text" name="category" id="category" placeholder="Enter category name..." required/>
         <button type="submit">
@@ -15,29 +15,73 @@
           Add
         </button>
       </form>
-      <div id="category-list">
-        <% if (categories && categories.length > 0) { %>        
-            <% categories.forEach(category => { %>
-              <div class="category">
-                <h2><%= category.name %></h2>
-                <p class="product-count" ><%= category.productCount %> products</p>
-                <form
-                  action="<%= category.id %>/delete"
-                  method="POST"
-                  onsubmit="return confirm('Are you sure you want to delete this category?\n*Note: Items under this category will not be removed, only the category itself.');">
-                  <button class="delete-entity-btn" type="submit">
-                  </button>
-                </form>
-              </div>
-            <% }) %>
-        <% } %>
-        <% if (unCategorized && unCategorized.length > 0) { %>
+      <% if (categories && categories.length > 0) { %>
+        <div id="category-list">
+          <% categories.forEach(category => { %>
+            <div class="category">
+              <h2><%= category.name %></h2>
+              <p class="product-count" ><%= category.productCount %> products</p>
+              <form
+                id="delete-form-<%= category.id %>"
+                action="/categories/<%= category.id %>/delete"
+                method="POST">
+                <button
+                  class="delete-entity-btn delete-item-btn"
+                  command="show-modal"
+                  commandfor="delete-dialog-<%= category.id %>"
+                  type="button">
+                </button>
+                <dialog
+                  id="delete-dialog-<%= category.id %>"
+                  data-auto-open="<%= typeof openDeleteDialog !== 'undefined' && openDeleteDialog %>"
+                  data-active="<%= category.id === locals.deleteErrorCategoryId %>"
+                  >
+                  <h3>Confirm deletion.</h3>
+                  <label for="adminPassword">
+                    Enter admin password to confirm deletion.
+                  </label>
+                  <input
+                    type="password"
+                    name="adminPassword"
+                    id="adminPassword"
+                    placeholder="Password" />
+                  <% if (typeof passwordError !== 'undefined' && passwordError) { %>
+                    <p class="errors">Incorrect password. Please try again.</p>
+                  <% } else { %>
+                    <p class="dialog-note">
+                      *Note: Items under this category will not be removed, only the category itself.
+                    </p>
+                  <% } %>
+                  <div class="delete-btn-container">
+                    <button
+                      class="dialog-cancel-btn"
+                      commandfor="delete-dialog-<%= category.id %>"
+                      command="close"
+                      type="button">
+                      Cancel
+                    </button>
+                    <button
+                      id="dialog-delete-btn"
+                      commandfor="delete-dialog"
+                      command="close"
+                      form="delete-form-<%= category.id %>"
+                      type="submit">
+                      Confirm Deletion
+                    </button>
+                  </div>
+                </dialog>
+              </form>
+            </div>
+          <% }) %>
+          <% if (unCategorized && unCategorized.length > 0) { %>
         <div class="category">
           <h2>*Uncategorized</h2>
-          <p><%= unCategorized.length %> products</p>
+          <p class="product-count" ><%= unCategorized.length %> products</p>
         </div>
-        <% } %>
-      </div>
+      <% } %>
+        </div>
+      <% } %>
     </div>
+    <script src="/showModalBrandCategory.js"></script>
   </body>
 </html>
