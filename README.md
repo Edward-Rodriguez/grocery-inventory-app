@@ -11,7 +11,7 @@ An inventory management app for a grocery store.
 - Admin password protection for destructive actions (delete/update)
 
   <sub>
-  - If you'd like to test this feature out, please contact me for access.
+  *If you'd like to test this feature out, please contact me for access.
   </sub>
 
 ## Tech
@@ -28,7 +28,7 @@ An inventory management app for a grocery store.
 
 ## Run Locally
 
-npm install
-npm run dev
+> npm install  
+> npm run dev
 
 Then open <http://localhost:3001>
