@@ -28,7 +28,21 @@ An inventory management app for a grocery store.
 
 ## Run Locally
 
-> npm install  
-> npm run dev
+Create a '.env' file in the project root with:
 
-Then open <http://localhost:3001>
+- `PORT`
+- `HOST`
+- `DATABASE_URL` (local PostgreSQL connection string)
+- `ADMINPASSWORD`
+
+Example:
+
+    PORT=3001
+    HOST=localhost
+    DATABASE_URL=postgresql://user:password@localhost:5432/inventory
+    ADMINPASSWORD=your-password-here
+
+- npm install
+- npm run dev
+
+- Then open <http://localhost:3001>
