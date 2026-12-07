@@ -181,7 +181,11 @@ async function getFormValues(formData, itemId) {
     quantity_in_stock: newQuantity,
     img_url: newImgUrl,
   };
-  editData.item = { ...editData.item, ...updatedItem };
+  editData.item = {
+    ...editData.item,
+    ...updatedItem,
+    brand_id: updatedItem.brand.id,
+  };
 
   await Promise.all(
     formData.categories.map(async (category) => {
