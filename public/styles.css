@@ -405,7 +405,7 @@ nav {
 }
 
 .edit-btn {
-  width: 90%;
+  width: 100%;
   column-gap: 6px;
   padding: 8px 12px;
 }
@@ -1011,5 +1011,50 @@ input[type='password'] {
 @media (min-width: 800px) {
   nav {
     padding: 8px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .item-container {
+    grid-template-columns: 100px 1fr max-content;
+    column-gap: 4px;
+    padding: 10px 8px 10px 0px;
+    grid-template-areas:
+      'img itemName quantity'
+      'img brand .'
+      'img categories .'
+      'img price editBtn';
+  }
+
+  .item-container > img {
+    width: 100%;
+    height: auto;
+  }
+
+  .item-price-container {
+    column-gap: 4px;
+    align-items: flex-end;
+  }
+
+  .item-quantity {
+    align-self: flex-end;
+  }
+
+  .item-name {
+    align-self: flex-start;
+    padding: 0px 0px 3px 0px;
+  }
+
+  dialog {
+    &[open] {
+      margin: 30vh auto;
+      width: 90vw;
+    }
+  }
+
+  #delete-item-form,
+  #submit-edit-btn,
+  #cancel {
+    padding: 0px 5px;
   }
 }
