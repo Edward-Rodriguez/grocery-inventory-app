@@ -185,10 +185,11 @@ async function getFormValues(formData, itemId) {
     ...editData.item,
     ...updatedItem,
     brand_id: updatedItem.brand.id,
+    categories: [],
   };
 
   await Promise.all(
-    formData.categories.map(async (category) => {
+    [].concat(formData.categories ?? []).map(async (category) => {
       if (
         !editData.item.categories.some((cat) => cat.id === Number(category))
       ) {
